@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>THE LAST LOBBY — Official Trailer</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020604;font-family:Arial,Helvetica,sans-serif;color:white}
+#stage{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
+#shade{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.72) 100%)}
+#top{position:fixed;top:env(safe-area-inset-top,14px);left:0;right:0;text-align:center;letter-spacing:.35em;font-size:10px;color:#b8c8bd;padding:18px}
+#caption{position:fixed;left:7%;right:7%;bottom:15%;text-align:center;text-shadow:0 3px 18px #000;pointer-events:none}
+#line{font-size:clamp(20px,4vw,42px);font-weight:900;letter-spacing:.04em;line-height:1.08;text-transform:uppercase}
+#sub{margin-top:12px;font-size:clamp(11px,2vw,16px);letter-spacing:.18em;color:#c6d5ca}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.65));transition:opacity 1s}
+#title h1{font-size:clamp(34px,8vw,88px);line-height:.9;margin:0;letter-spacing:.04em;text-shadow:0 5px 28px #000}
+#title p{letter-spacing:.3em;color:#c5d2c8;font-size:clamp(10px,2vw,14px);margin:18px 0 28px}
+button{border:1px solid #d5e7da;background:#d5e7da;color:#061009;border-radius:3px;padding:14px 26px;font-weight:900;letter-spacing:.16em;font-size:12px}
+#progress{position:fixed;bottom:0;left:0;height:3px;background:#b8e8c6;width:0;box-shadow:0 0 12px #9ef5b4}
+#hint{position:fixed;bottom:22px;left:0;right:0;text-align:center;color:#aab9ad;font-size:10px;letter-spacing:.12em}
+.hidden{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage"></div><div id="shade"></div><div id="top">A GORILLA TAG FAN-MADE CINEMATIC</div>
+<div id="caption"><div id="line"></div><div id="sub"></div></div>
+<div id="title"><h1>THE LAST<br>LOBBY</h1><p>JMAN CURly  •  FIIZY  •  UNKNOWN</p><button id="play">PLAY TRAILER</button></div>
+<div id="hint">BEST WITH SOUND ON · FULL SCREEN RECOMMENDED</div><div id="progress"></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+(()=>{
+const mount=document.getElementById('stage'), line=document.getElementById('line'), sub=document.getElementById('sub'), title=document.getElementById('title'), progress=document.getElementById('progress');
+if(!window.THREE){line.textContent='3D ENGINE DID NOT LOAD';return}
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x07140e);scene.fog=new THREE.FogExp2(0x07140e,.035);
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,180);camera.position.set(0,4,13);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;mount.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xb8d9ff,0x142014,2));
+const key=new THREE.DirectionalLight(0xffe4bd,2.2);key.position.set(-5,10,6);scene.add(key);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(180,180),new THREE.MeshStandardMaterial({color:0x18291b,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.08;scene.add(ground);
+const mats={bark:new THREE.MeshStandardMaterial({color:0x30251b}),leaf:new THREE.MeshStandardMaterial({color:0x183c25}),rock:new THREE.MeshStandardMaterial({color:0x202b29,roughness:1}),black:new THREE.MeshStandardMaterial({color:0x050708}),eye:new THREE.MeshStandardMaterial({color:0xff2638,emissive:0x9b0010,emissiveIntensity:2}),white:new THREE.MeshStandardMaterial({color:0xe8e8df}),pink:new THREE.MeshStandardMaterial({color:0xff9a9a})};
+const rand=(a,b)=>a+Math.random()*(b-a);
+for(let i=0;i<36;i++){let x=rand(-25,25),z=rand(-28,8),h=rand(5,10);let trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22,.45,h,7),mats.bark);trunk.position.set(x,h/2-.1,z);scene.add(trunk);for(let j=0;j<3;j++){let crown=new THREE.Mesh(new THREE.IcosahedronGeometry(rand(1.5,2.7),1),mats.leaf);crown.position.set(x+rand(-.5,.5),h*.65+j*.65,z+rand(-.5,.5));crown.scale.y=1.1;scene.add(crown)}}
+function gorilla(color,accent,curly=false){let g=new THREE.Group();let body=new THREE.Mesh(new THREE.SphereGeometry(.78,16,12),new THREE.MeshStandardMaterial({color,roughness:.88}));body.scale.set(.92,1.05,.72);body.position.y=1.35;g.add(body);
+let head=new THREE.Mesh(new THREE.SphereGeometry(.53,16,12),new THREE.MeshStandardMaterial({color,roughness:.8}));head.position.set(0,2.18,0);g.add(head);
+let muzzle=new THREE.Mesh(new THREE.SphereGeometry(.22,12,10),mats.white);muzzle.scale.set(1.3,.7,.6);muzzle.position.set(0,2.04,.46);g.add(muzzle);
+for(let s of [-1,1]){let eye=new THREE.Mesh(new THREE.SphereGeometry(.065,10,8),mats.black);eye.position.set(s*.19,2.27,.47);g.add(eye);
+let arm=new THREE.Group();arm.position.set(s*.58,1.65,0);let upper=new THREE.Mesh(new THREE.CapsuleGeometry(.22,.7,4,8),new THREE.MeshStandardMaterial({color}));upper.rotation.z=s*-.45;upper.position.set(s*.22,-.42,.05);arm.add(upper);let hand=new THREE.Mesh(new THREE.SphereGeometry(.28,12,10),new THREE.MeshStandardMaterial({color:accent}));hand.position.set(s*.47,-.85,.12);arm.add(hand);g.add(arm);g.userData['arm'+(s===-1?'L':'R')]=arm}
+if(curly){for(let i=0;i<9;i++){let c=new THREE.Mesh(new THREE.SphereGeometry(.17,8,7),new THREE.MeshStandardMaterial({color:0x24201f}));let a=i/9*Math.PI*2;c.position.set(Math.cos(a)*.38,2.56+Math.sin(a)*.09,Math.sin(a)*.32);g.add(c)}}
+return g}
+const jman=gorilla(0x25c9d0,0xf1d34a,true), fiizy=gorilla(0x7134bd,0x42aaff,false), unknown=gorilla(0x030506,0x080808,false);
+jman.position.set(-1.35,0,1);fiizy.position.set(1.3,0,1.4);unknown.position.set(0,0,-16);scene.add(jman,fiizy,unknown);
+unknown.traverse(o=>{if(o.isMesh&&o.geometry.type==='SphereGeometry'&&o.position.y>2.1)o.material=mats.eye});
+function rock(x,y,z,s){let m=new THREE.Mesh(new THREE.IcosahedronGeometry(s,0),mats.rock);m.position.set(x,y,z);m.scale.set(1,.8,1.2);scene.add(m)}
+for(let i=0;i<12;i++)rock(rand(-8,8),rand(.3,1.2),rand(-18,-7),rand(.7,2));
+let clock=new THREE.Clock(),started=false,start=0;
+const scenes=[
+[0,5,'JUST ANOTHER DAY IN THE FOREST.','JMAN AND FIIZY JOIN A PUBLIC LOBBY.'],
+[5,10,'FIIZY: “WHY IS IT SO QUIET?”','SOMETHING IS WATCHING FROM THE TREES.'],
+[10,15,'PLAYER JOINED: UNKNOWN','NO ONE SAW HIM ENTER.'],
+[15,20,'JMAN: “BRO… GET BEHIND ME.”','THE LOBBY ISN’T ACTING NORMAL.'],
+[20,25,'RUN!','A SHADOW IS CLOSING IN.'],
+[25,30,'THERE IS NO WAY OUT.','THE CAVES HOLD THE ANSWER.'],
+[30,35,'UNKNOWN IS STILL HERE.','THE LAST LOBBY — COMING SOON']
+];
+function sound(){try{let ctx=new (AudioContext||webkitAudioContext)();let osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sawtooth';osc.frequency.setValueAtTime(48,ctx.currentTime);osc.frequency.exponentialRampToValueAtTime(32,ctx.currentTime+28);gain.gain.setValueAtTime(.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.11,ctx.currentTime+2);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+34);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+35)}catch(e){}}
+function animate(){requestAnimationFrame(animate);let t=clock.getElapsedTime();if(started){let d=t-start;progress.style.width=Math.min(100,d/35*100)+'%';let current=scenes.find(s=>d>=s[0]&&d<s[1]);if(current){line.textContent=current[2];sub.textContent=current[3]}else if(d>=35){started=false;title.classList.remove('hidden');title.querySelector('h1').innerHTML='THE LAST<br>LOBBY';title.querySelector('p').textContent='COMING SOON';}
+let chase=d>19&&d<29;let reveal=d>12;unknown.position.z=reveal? -4+Math.sin(t*2)*.5:-16;unknown.position.x=Math.sin(t*.7)*.8;
+jman.position.x=-1.35+Math.sin(t*2.2)*.4;jman.position.z=1+(chase?Math.sin(t*8)*.5:0);
+fiizy.position.x=1.3+Math.cos(t*2)*.4;fiizy.position.z=1.4+(chase?Math.cos(t*8)*.5:0);
+[jman,fiizy].forEach((g,i)=>{g.userData.armL.rotation.z=Math.sin(t*5+i)*.5;g.userData.armR.rotation.z=-Math.sin(t*5+i)*.5;g.rotation.y=Math.sin(t*1.2+i)*.15});
+camera.position.x=Math.sin(t*.23)*1.4+(chase?Math.sin(t*3)*.5:0);camera.position.y=3.4+Math.sin(t*.7)*.35;camera.position.z=13-(chase?Math.min(7,(d-19)*.8):0);camera.lookAt(0,1.5,-2);
+}else{camera.position.x=Math.sin(t*.18)*1.2;camera.position.y=3.6;camera.position.z=13;camera.lookAt(0,1.5,-2);jman.userData.armL.rotation.z=Math.sin(t*1.2)*.15;fiizy.userData.armR.rotation.z=-Math.sin(t*1.2)*.15}
+renderer.render(scene,camera)}
+document.getElementById('play').addEventListener('click',()=>{title.classList.add('hidden');started=true;start=clock.getElapsedTime();line.textContent=scenes[0][2];sub.textContent=scenes[0][3];sound()});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+animate();
+})();
+</script></body></html>
